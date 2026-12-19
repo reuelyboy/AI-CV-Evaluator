@@ -1,0 +1,23 @@
+member_id: sceptic
+member_version: "1.0.0"
+
+provider: groq
+model_id: qwen/qwen3.8-27b
+
+persona_file: personas/sceptic.md
+
+options:
+  temperature: 0.0
+  seed: 42
+  max_tokens: 2048
+  requests_per_minute: 28
+  reasoning_effort: "none"
+
+weights:
+  role_relevance: 0.05
+  impact_evidence: 0.20
+  skills_match: 0.15
+  structure: 0.05
+  language: 0.05
+  completeness: 0.10
+  red_flags: 0.40

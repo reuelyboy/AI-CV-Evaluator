@@ -1,0 +1,9 @@
+pdfplumber
+pydantic
+ftfy
+pyyaml
+requests
+markdown
+weasyprint
+pymupdf
+pytest-cov

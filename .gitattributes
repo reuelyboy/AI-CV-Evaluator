@@ -1,0 +1,13 @@
+# Normalise line endings: LF in the repository and in the working tree,
+# on every platform. Without this, Windows checkouts carry CRLF and every
+# file a Windows user touches shows up as a whole-file diff to teammates.
+* text=auto eol=lf
+
+# Never apply line-ending conversion to binaries. Git's own heuristic gets
+# this right today, but stating it removes the guesswork.
+*.pdf  binary
+*.docx binary
+*.xlsx binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary

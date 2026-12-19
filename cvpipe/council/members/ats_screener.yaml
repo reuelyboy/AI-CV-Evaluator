@@ -1,0 +1,18 @@
+member_id: ats_screener
+member_version: "1.0.0"
+
+provider: ollama
+model_id: llama3.1:8b
+
+# Deliberately mechanical. This member exists to represent the unforgiving
+# keyword-matching screen a CV meets first, so it should be harsh about
+# missing stated requirements and unmoved by charm.
+
+persona_file: personas/ats_screener.md
+
+options:
+  temperature: 0.0
+  seed: 42
+  num_ctx: 8192
+
+weights: {}

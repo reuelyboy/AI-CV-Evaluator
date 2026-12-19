@@ -1,0 +1,16 @@
+member_id: ats_screener_qwen
+member_version: "1.0.0"
+
+provider: groq
+model_id: qwen/qwen3.8-27b
+
+persona_file: personas/ats_screener.md
+
+options:
+  temperature: 0.0
+  seed: 42
+  max_tokens: 2048
+  requests_per_minute: 28
+  reasoning_effort: "none" 
+
+weights: {}

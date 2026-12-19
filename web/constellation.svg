@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480" fill="none">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="node" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9be9ff"/>
+      <stop offset="1" stop-color="#00D4FF"/>
+    </radialGradient>
+    <style>
+      .link { stroke: rgba(0,212,255,0.22); stroke-width: 1; }
+      .node { fill: url(#node); filter: url(#glow); }
+      .hub  { fill: url(#node); filter: url(#glow); }
+      @keyframes tw { 0%,100% { opacity: .45 } 50% { opacity: 1 } }
+      .node, .hub { animation: tw 4s ease-in-out infinite; }
+      .d1 { animation-delay: .0s } .d2 { animation-delay: .6s }
+      .d3 { animation-delay: 1.2s } .d4 { animation-delay: 1.8s }
+      .d5 { animation-delay: 2.4s } .d6 { animation-delay: 3.0s }
+      .pulse { fill: #EAF2FF; }
+    </style>
+  </defs>
+
+  <!-- links -->
+  <g>
+    <line class="link" x1="60"  y1="80"  x2="130" y2="50"/>
+    <line class="link" x1="130" y1="50"  x2="200" y2="90"/>
+    <line class="link" x1="130" y1="50"  x2="100" y2="150"/>
+    <line class="link" x1="200" y1="90"  x2="260" y2="130"/>
+    <line class="link" x1="260" y1="130" x2="320" y2="90"/>
+    <line class="link" x1="260" y1="130" x2="180" y2="170"/>
+    <line class="link" x1="100" y1="150" x2="180" y2="170"/>
+    <line class="link" x1="180" y1="170" x2="240" y2="210"/>
+    <line class="link" x1="260" y1="130" x2="240" y2="210"/>
+    <line class="link" x1="100" y1="150" x2="150" y2="240"/>
+    <line class="link" x1="180" y1="170" x2="150" y2="240"/>
+    <line class="link" x1="240" y1="210" x2="300" y2="200"/>
+    <line class="link" x1="260" y1="130" x2="300" y2="200"/>
+    <line class="link" x1="300" y1="200" x2="340" y2="270"/>
+    <line class="link" x1="150" y1="240" x2="210" y2="300"/>
+    <line class="link" x1="240" y1="210" x2="210" y2="300"/>
+    <line class="link" x1="210" y1="300" x2="300" y2="200"/>
+    <line class="link" x1="210" y1="300" x2="280" y2="340"/>
+    <line class="link" x1="210" y1="300" x2="120" y2="330"/>
+    <line class="link" x1="150" y1="240" x2="120" y2="330"/>
+    <line class="link" x1="120" y1="330" x2="190" y2="390"/>
+    <line class="link" x1="210" y1="300" x2="190" y2="390"/>
+    <line class="link" x1="280" y1="340" x2="250" y2="420"/>
+    <line class="link" x1="190" y1="390" x2="250" y2="420"/>
+    <line class="link" x1="190" y1="390" x2="90"  y2="410"/>
+    <line class="link" x1="120" y1="330" x2="90"  y2="410"/>
+    <line class="link" x1="60"  y1="220" x2="100" y2="150"/>
+    <line class="link" x1="60"  y1="220" x2="150" y2="240"/>
+    <line class="link" x1="300" y1="200" x2="280" y2="340"/>
+    <line class="link" x1="340" y1="270" x2="280" y2="340"/>
+  </g>
+
+  <!-- nodes -->
+  <g>
+    <circle class="node d1" cx="60"  cy="80"  r="4"/>
+    <circle class="hub  d2" cx="130" cy="50"  r="6"/>
+    <circle class="node d3" cx="200" cy="90"  r="3"/>
+    <circle class="node d4" cx="100" cy="150" r="5"/>
+    <circle class="node d5" cx="180" cy="170" r="4"/>
+    <circle class="hub  d6" cx="260" cy="130" r="6"/>
+    <circle class="node d1" cx="320" cy="90"  r="3"/>
+    <circle class="node d2" cx="240" cy="210" r="4"/>
+    <circle class="node d3" cx="150" cy="240" r="5"/>
+    <circle class="node d4" cx="60"  cy="220" r="3"/>
+    <circle class="node d5" cx="300" cy="200" r="5"/>
+    <circle class="node d6" cx="340" cy="270" r="4"/>
+    <circle class="hub  d3" cx="210" cy="300" r="6"/>
+    <circle class="node d4" cx="120" cy="330" r="4"/>
+    <circle class="node d5" cx="280" cy="340" r="3"/>
+    <circle class="node d1" cx="190" cy="390" r="5"/>
+    <circle class="node d2" cx="90"  cy="410" r="3"/>
+    <circle class="node d6" cx="250" cy="420" r="4"/>
+  </g>
+
+  <!-- travelling data pulses -->
+  <circle class="pulse" r="2.5">
+    <animateMotion dur="5s" repeatCount="indefinite"
+      path="M130,50 L260,130 L300,200 L210,300 L190,390"/>
+  </circle>
+  <circle class="pulse" r="2">
+    <animateMotion dur="6s" begin="1.5s" repeatCount="indefinite"
+      path="M100,150 L150,240 L210,300 L120,330 L90,410"/>
+  </circle>
+</svg>

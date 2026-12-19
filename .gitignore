@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Pipeline output (regenerate with: python -m scripts.ingest_all)
+out/
+
+# CVs and job listings (the course corpus is not published; add your own locally)
+data/
+results/
+
+# CVs uploaded through the web interface land here - never commit them
+Storage/
+web/rewritten/
+web/out/
+web/Database.txt
+
+# Secrets. API keys must never reach a shared repo.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# OS / editor
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Test coverage data (pytest-cov)
+.coverage
+htmlcov/
+
+# Legacy upload folder from before the move to Storage/
+TestCases/
+
+# Coursework documents and archives
+*.docx
+*.zip
+*.rtf
+.Rhistory
+.pytest_cache/

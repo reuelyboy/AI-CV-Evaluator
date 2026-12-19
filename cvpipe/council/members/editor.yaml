@@ -1,0 +1,21 @@
+member_id: editor
+member_version: "1.0.0"
+
+provider: ollama
+model_id: llama3.1:8b
+
+persona_file: personas/editor.md
+
+options:
+  temperature: 0.0
+  seed: 42
+  num_ctx: 8192
+
+weights:
+  role_relevance: 0.05
+  impact_evidence: 0.05
+  skills_match: 0.05
+  structure: 0.30
+  language: 0.30
+  completeness: 0.20
+  red_flags: 0.05

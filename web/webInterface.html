@@ -1,0 +1,221 @@
+<!--webpage design inspired by - https://onepagelove.com-->
+<!--Instructions, make sure you activate venv. -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="icon" href="data:,">
+        <meta charset="UTF-8"/>
+        <meta name="AI CV evaluator" content="width=device-width, initial-scale=1.0"/>
+        <!--<meta http-equiv="refresh" content="2"></meta>-->
+        <title>AI CV Evaluator</title>
+        <!--From GWD-->
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <!--Styling for drop box-->
+        <link rel="stylesheet" href="styles.css"/>
+
+    <!--Using for displaying the pdf uploaded for now, this will be used later to show the user potential edits etc.-->
+    <!--This line imports the PDF.js file from the internet(therefore you need inetrnet connection)-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    </head>
+    <body>
+        <button id="backButton" class="backButton hidden" data-go="home">Back</button>
+        
+        
+        <!--Navigation of top menu items-->
+        <nav>
+            <div class="brand">
+                <div class="logoMark">*</div>
+                <span class="wordMark">DBC</span>
+            </div>
+            <div class="navLinks">
+                <a data-go="contact">Contact us</a>
+                <a data-go="about">About</a>
+                <a data-go="help">Help</a>
+            </div>
+
+        </nav>
+        <img class="art" src="constellation.svg" alt="Neural constellation">
+        <!--Homepage - greeting users-->
+        <div id="home" class="view">
+            <div class="hero">
+                <h1>AI <span class="titleAccent">CV EVALUATOR</span></h1>
+                <div class="pillRow">
+                    <button class="hmButton" data-go="personal">Personal</button>
+                    <button class="hmButton" data-go="organisation">Organisational</button>
+                </div> 
+            </div>
+            <div class="howTo">
+                <h2>How to use</h2>
+                <p class="lead">
+                    The AI CV Evaluator makes use of 5 different specialised agents to accurately evaluate your CV,
+                    and give you honest and helpful feedback on how your Cv could be improved
+                </p>
+                <div class="modeRow">
+                    <div class="modeCard">
+                        <h3>Personal</h3>
+                        <p>Upload your CV (pdf) and get an honest evaluation of the quality of your CV,
+                            either against a specific job listing or standalone. You Also have the option to
+                            have your CV rewritten by our qualified council.
+                        </p>
+                    </div>
+                    <div class="modeCard">
+                        <h3>Organisational</h3>
+                        <p>This is intended for companies with large amounts of applicant's CVs to handle.
+                            Upload a batch of CVs and after processing you will be returned a leaderboard,
+                            showing the best candidates for the role you are hiring for. 
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <button id="exit">Exit</button>
+        </div>
+        
+        <!--Personal view-->
+        <div id="personal" class="view hidden">
+            <h1 class="title">Personal</h1>
+            <p style="text-align: center; color: #AEB7C6;">Personal CV feedback</p>
+            <div class="dropRow">
+                <div id="dropZonePersonalCV">
+                    Drop your CV here (pdf)
+                </div>
+                <div id="dropZonePersonalJob">
+                    Drop your JobListings here (pdf)
+                </div>
+            </div>
+            <div id="personalPdf"></div>
+            <div id="buttonPos">
+                <!--Upload button-->
+                <button id="personalUploadButton">
+                    Upload
+                </button>
+                <button id="clearPersonal">
+                    Clear
+                </button>            
+            </div>
+            <div id="personalResult" class="hidden">
+                <span class="name"></span>
+                <!--Gauge style scoring inspired by https://dev.to/madsstoumann-->
+                <svg class="gauge" viewBox="0 0 200 130" aria-label="Score gauge">
+                    <defs>
+                        <linearGradient id="scoreBand" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#FF4D4D"/>
+                            <stop offset="0.5" stop-color="#FFCC33"/>
+                            <stop offset="1" stop-color="#3DDC84"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="gaugeTrack" d="M 20 110 A 80 80 0 0 1 180 110"/>
+                    <path id="scoreProgress" class="gaugeProgress" d="M 20 110 A 80 80 0 0 1 180 110" pathLength="100"/>
+                    <text id="scoreBigNumber" class="gaugeNumber" x="100" y="104">
+                        0.0
+                    </text>
+                </svg>
+                <center><button id="rewriteBtn">Rewrite my CV</button></center>
+                <div id="rewriteResult" class="hidden">
+                    <p id="scoreDelta"></p>
+                    <h3>What we changed</h3>
+                    <ul id="changesList"></ul>
+                    <div id="cvCompare">
+                        <div class="cvColoumn">
+                            <h3>Original</h3>
+                            <div id="original"></div>
+                        </div>
+                        <div class="cvColoumn">
+                            <h3>Rewritten CV</h3>
+                            <div id="new"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!--Organisational view-->
+        <div id="organisation" class="view hidden">
+            <!--DropBoxes-->
+            <h1 class="title">Organisational</h1>
+            <div class="dropRow">
+                <div id="dropZoneCV">
+                    Drop your CV here (pdf)
+                </div>
+                <div id="dropZoneJob">
+                    Drop your JobListings here (pdf)
+                </div>
+            </div>
+            <!--This div is used for displaying the pdfs-->
+            <div id="pdf"></div>
+            <!--Displays the score based on the input from Ai council grading-->
+            <div id="leaderboard" class="board"></div>
+            <!--for the upload button(functionality stil to be added)-->
+            <div id="buttonPos">
+                <!--Upload button-->
+                <button id="uploadButton">
+                    Upload
+                </button>
+                <button id="clearOrg">
+                    Clear
+                </button>           
+            </div>
+        </div>
+        <!--About tab-->
+        <div id="about" class="view hidden">
+            <h1 class="title">About</h1>
+            <div class="para">
+                <p class="para">
+                    The DBC pty. was founded in 2026 by three young individuals, Reuel Polayya, Kyle Dias Lobo and James Hofmeyr.
+                    The founders looked at a major cause in the lack of productivity within companies when evaluating potential candidates,
+                    for positions within the company and aimed to provide a solution through the production of the AI CV Evaluator. During 
+                    the development process, Reuel was approached by many students regarding their struggles to get a job, and so the AI CV Evaluator 
+                    had evolved past just being an organisational tool, into a product that could also helping the unemployed refine their CVs to 
+                    help further their chances of landing their dream job. 
+                    <br>
+                    The DBC pty. are concerned with what is best for the community, which is why the vision for the company is to enrich the youth 
+                    by allowing for them to have the best possible chance of getting a job, in an era where unemployment is common occurence. We do 
+                    this by using our AI coucnil to evaluate and rewrite, if needed, your CV in form that bests your chances of landing your dream job. 
+                    <br>
+                    To join our cause, and fight the ongoing era of unemployment, head to our "Contact Us" page where you will find the relavant info to 
+                    get in touch with us.
+                </p>
+        </div>
+        </div>
+        <!--help tab-->
+        <div id="help" class="view hidden">
+            <h1 class="title">Help</h1>
+            <div class="tips">
+                <h2>Troubleshooting tips</h2>
+                <ul>
+                    <li>Restart the application.</li>
+                    <li>Make sure you are connected to the internet.</li>
+                    <li>Run an <a href="https://www.speedtest.net/">internet speed test.</a> </li>
+                    <li>Make sure the files you are uploading are in PDF format.</li>
+                    <li>Check that you have installed the required packages.</li>
+                    <li>Try restarting your device.</li>
+                    <li>Models do take long to run, so make sure you give the system enough time to run before closing the tab.</li>
+                    <li>Refresh your browser.</li>
+                </ußl>
+            </div>
+        </div>
+        <!--Contact us tab-->
+        <div id="contact" class="view hidden">
+            <h1 class="title">Contact Us</h1>
+            <div class="para">
+                <p><strong>Reuel Polayya</strong></p>
+                <p>Contact No.: 082 314 6700</p>
+                <p>Email: reuelpitpil@gmail.com</p>
+
+                <strong>Kyle Dias Lobo</strong>
+                <p>Contact No.: 082 676 7420</p>
+                <p>Email: kyleBusiness@gmail.com</p>
+
+                <strong>James Hofmeyr</strong>
+                <p>Contact No.: 082 696 7100</p>
+                <p>Email: JamiesBusy@gmail.com</p>
+            </div>
+        </div>
+        <div id="shutdownScreen" class="shutdownScreen hidden">
+            <h1>The application has been closed. <br>You can safely close this tab.</h1>
+        </div>
+        <script src="score.js"></script>
+        <div id="annotTip" class="hidden"></div>
+    </body>
+</html>
