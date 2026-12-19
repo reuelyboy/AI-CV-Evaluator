@@ -1,8 +1,13 @@
 # AI CV Evaluator
 
+[![Tests](https://github.com/reuelyboy/AI-CV-Evaluator/actions/workflows/tests.yml/badge.svg)](https://github.com/reuelyboy/AI-CV-Evaluator/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+
 A web application that scores CVs with a "council" of five AI judges instead of a single model. Each judge has its own persona and weighting, scores the CV against a seven-criterion rubric, and must back every criticism with a direct quote from the CV. The app then highlights those weaknesses on the original PDF and can rewrite a weak CV based on the council's feedback.
 
 Built by a team of three as our final-year capstone project (CSC3003S) at the University of Cape Town, 2026.
+
+![AI CV Evaluator web interface](docs/web-interface.png)
 
 ## Features
 
